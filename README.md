@@ -1,3 +1,17 @@
+## 2.0 下載後本機試跑
+
+請用全新資料夾，不要複製舊環境檔。安裝 Node.js 24 LTS、npm 11 及 Docker Desktop（Linux 容器、Compose v2.20+）。Windows PowerShell 可用 npm.cmd 取代 npm。先啟動 Docker，三個終端機都從解壓根目錄執行。首次下載套件及 MySQL 需要網路。
+
+Windows 已有 fnm 和 Node 24 時，可把每個 `npm run` 改成 `fnm exec --using=24 npm.cmd run`，無須改全域預設。若工作階段已有 VITE_ 變數或前端 .env 覆寫，試跑會停止，以免連到其他服務。
+
+1. 第一個終端機依序執行 `npm run ci:all`、`npm run local:db`、`npm run local:api`。
+2. 第二個執行 `npm run local:web`，開啟 http://127.0.0.1:5173 。API 根路徑 http://127.0.0.1:3001 應回應文字。
+3. 第三個可執行 `npm run check` 和 `npm run build:frontend`。停止前後端按 Ctrl+C，再執行 `npm run local:stop`。重開時省略 ci:all 即可。
+
+空白庫第一次啟動 API 時會產生教師 local_teacher，隨機密碼只顯示一次，請保存。學生可自行註冊。
+
+本機 MySQL 8.4 使用 127.0.0.1:33062，只在空白 Docker volume 初始化 cityauncel_database_rebuild_preserve_users_settings.sql。不要對既有資料庫執行該 SQL。保留 .local-db.env，勿提交或跨機複製。每台電腦每版使用一個試跑資料夾，兩版請勿同時啟動。測試只用虛構資料，不設定正式服務憑證。外部 AI 功能需另行設定，試跑不需要。舊說明中的手動建庫不適用於此流程。
+
 # CityAuncel 石虎探究遊戲系統
 
 CityAuncel 是一套以「石虎生存危機」為核心的探究式學習與協商遊戲系統。學生會依序完成資料探究、調查書、地圖決策與角色卡包協商；教師端可控制任務進度、查看學生行為紀錄與學習成果分析。
