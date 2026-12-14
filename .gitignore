@@ -1,0 +1,13 @@
+node_modules/
+dist/
+.env
+.env.*
+!.env.example
+backend/uploads/*
+!backend/uploads/README.md
+.DS_Store
+.vscode/
+*.tsbuildinfo
+__pycache__/
+.venv/
+.local-db.env

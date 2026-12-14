@@ -10,6 +10,6 @@ const app = require("./app");
 
 const PORT = process.env.PORT || 3001;
 
-app.listen(PORT, () => {
+app.listen(PORT, process.env.HOST || undefined, () => {
   console.log(`Server running on http://localhost:${PORT}`);
 });

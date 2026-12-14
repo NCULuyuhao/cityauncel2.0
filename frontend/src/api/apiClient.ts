@@ -5,7 +5,7 @@
  */
 
 // 所有 API 都從同一個 base URL 出發；部署到 Vercel 時只要改 VITE_API_BASE_URL，不需要逐檔改網址。
-const API_BASE = import.meta.env.VITE_API_BASE_URL || "http://localhost:3001";
+const API_BASE = import.meta.env.VITE_API_BASE_URL || (window.location.hostname === "127.0.0.1" ? "http://127.0.0.1:3001" : "http://localhost:3001");
 
 export function authHeaders(token: string): HeadersInit {
   return {
