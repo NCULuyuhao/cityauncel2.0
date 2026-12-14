@@ -2,6 +2,8 @@
 
 請用全新資料夾，不要複製舊環境檔。安裝 Node.js 24 LTS、npm 11 及 Docker Desktop（Linux 容器、Compose v2.20+）。Windows PowerShell 可用 npm.cmd 取代 npm。先啟動 Docker，三個終端機都從解壓根目錄執行。首次下載套件及 MySQL 需要網路。
 
+Windows 已有 fnm 和 Node 24 時，可把每個 `npm run` 改成 `fnm exec --using=24 npm.cmd run`，無須改全域預設。若工作階段已有 VITE_ 變數或前端 .env 覆寫，試跑會停止，以免連到其他服務。
+
 1. 第一個終端機依序執行 `npm run ci:all`、`npm run local:db`、`npm run local:api`。
 2. 第二個執行 `npm run local:web`，開啟 http://127.0.0.1:5173 。API 根路徑 http://127.0.0.1:3001 應回應文字。
 3. 第三個可執行 `npm run check` 和 `npm run build:frontend`。停止前後端按 Ctrl+C，再執行 `npm run local:stop`。重開時省略 ci:all 即可。

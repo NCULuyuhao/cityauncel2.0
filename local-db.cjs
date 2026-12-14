@@ -6,6 +6,13 @@ const path = require("node:path");
 process.chdir(__dirname);
 const file = ".local-db.env";
 const mode = process.argv[2] || "start";
+if (mode === "check-web" || mode === "api") {
+  const dirty = fs.existsSync("backend/.env") ||
+    fs.readdirSync("frontend").some(name => /^\.env($|\.(local|development)(\.|$))/i.test(name)) ||
+    Object.keys(process.env).some(key => /^VITE_/i.test(key));
+  if (dirty) throw Error("Use a clean local copy without .env overrides or inherited VITE_ settings");
+  if (mode === "check-web") process.exit(0);
+}
 if (!["start", "stop", "api"].includes(mode)) throw Error("Unknown local command");
 const random = () => crypto.randomBytes(32).toString("hex");
 if (mode === "start" && !fs.existsSync(file)) {
@@ -16,9 +23,6 @@ if (![config.CITY_LOCAL_PASSWORD,config.CITY_LOCAL_JWT].every(s => /^[a-f0-9]{64
   throw Error("Invalid local configuration");
 }
 if (mode === "api") {
-  if (fs.existsSync("backend/.env") || fs.readdirSync("frontend").some(n => /^\.env($|\.(local|development))/.test(n))) {
-    throw Error("Use a clean copy without backend or frontend .env files");
-  }
   for (const key of Object.keys(process.env)) {
     if (/^(AZURE_|OPENAI_|DEEPGRAM_)/.test(key)) delete process.env[key];
   }
